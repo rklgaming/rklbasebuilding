@@ -177,11 +177,13 @@ function route(first) {
   const t = tabOf(id), switched = t !== cur;
   if (switched) showTab(t);
   const el = document.getElementById(id), how = switched || first ? 'instant' : 'smooth';
-  requestAnimationFrame(() => {
+  const go = () => {
     if (!el || el.tagName === 'HEADER') window.scrollTo({ top: 0, behavior: how });
     else el.scrollIntoView({ behavior: how });
     spy();
-  });
+  };
+  go();                                   // now (a background tab may hold animation frames back) ...
+  if (how === 'instant') requestAnimationFrame(go);   // ... and once more after the first paint of a switched tab
   $('#side').classList.remove('open');
 }
 window.addEventListener('hashchange', () => route(false));
