@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RKL Base Building + Farm System: docs</title>
+<meta name="description" content="Docs for RKL Base Building (rklbuildbase + rklbasebuild_props) and RKL Farm System (rklfarmsystem) for FiveM: install, controls, every piece, tech tree, defenses, power, cooking, decay, crops, animals, birds, sea pen.">
+<meta property="og:title" content="RKL Base Building + Farm System: docs">
+<meta property="og:description" content="Claim land and build a base piece by piece, then farm it: crops, animals, birds and a sea pen. ESX / QBCore / Qbox.">
+<meta property="og:image" content="img/r/themes_houses.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23f5a524'/%3E%3Cpath d='M4 11l8-6 8 6M6 10v9h12v-9M10 19v-5h4v5' fill='none' stroke='%231a1206' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/guide.css">
+</head>
+<body class="t-home">
+
+<button id="menu" aria-label="Menu"><span class="i" data-i="list"></span></button>
+<aside id="side">
+  <a class="logo" href="#home"><span class="mk"><span class="i" data-i="home"></span></span><span id="sideTitle">Base Building<small>rklbasebuilding docs</small></span></a>
+  <nav id="nav"></nav>
+  <div class="foot" id="sideFoot"></div>
+</aside>
+
+<div id="topbar">
+  <a class="ttab" data-t="home" href="#home"><span class="dot"></span>Home</a>
+  <a class="ttab" data-t="bb" href="#bb"><span class="dot"></span>Base Building</a>
+  <a class="ttab" data-t="fm" href="#fm"><span class="dot"></span>Farm System</a>
+  <span class="sp"></span>
+  <a class="lnk" href="https://discord.gg/sBFhxRBJvX">Discord</a>
+  <a class="lnk" href="https://github.com/rklgaming/rklbasebuilding">GitHub</a>
+</div>
+
+<main>
+<!-- ======================================================================================== HOME -->
+<div class="tab" data-tab="home">
+<header class="hero" id="home">
+  <div class="wrap">
+    <span class="kicker">FiveM resources &middot; ESX &middot; QBCore &middot; Qbox</span>
+    <h1>Build a base, <span>then farm it</span></h1>
+    <p class="lead">Two scripts that work alone or together. <b>Base Building</b> lets players claim land with a Base Core and build
+      anything from a log cabin to a castle, piece by piece. <b>Farm System</b> adds crops that grow in real time with the weather,
+      animals to raise and look after, birds and a sea pen.</p>
+    <div class="prods">
+      <div class="prod bb">
+        <div class="pic"><img src="img/r/themes_houses.webp" alt="Houses built from the Halloween, Survival and Fantasy sets, by day and at night" loading="lazy"></div>
+        <div class="tx">
+          <h3>Base Building</h3>
+          <span class="tag" id="homeBbTag"></span>
+          <ul>
+            <li>Floors, walls, doors, roofs, stairs and castles that snap together</li>
+            <li>7 building sets, 9 interior sets, trees and plants</li>
+            <li>Defenses, electricity, cooking, a tech tree, decay and raids</li>
+          </ul>
+          <div class="cta"><a class="btn prime" href="#bb">Open the Base Building docs</a><a class="btn" href="#bb-install">Install</a></div>
+        </div>
+      </div>
+      <div class="prod fm">
+        <div class="pic"><img src="img/ui/f-stable.webp" alt="The Horse Stable panel of the Farm System over the stable model" loading="lazy"></div>
+        <div class="tx">
+          <h3>Farm System</h3>
+          <span class="tag" id="homeFmTag"></span>
+          <ul>
+            <li>Garden plots and fields, 9 crops, real-time growth with the weather</li>
+            <li>One structure per animal, horses, dogs, cats and hawks to look after</li>
+            <li>Pigeon loft, aviaries, a sea pen with sharks and dolphins, a farm shop</li>
+          </ul>
+          <div class="cta"><a class="btn prime" href="#fm">Open the Farm System docs</a><a class="btn" href="#fm-install">Install</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="home-together">
+  <div class="wrap">
+    <span class="kicker">Together</span>
+    <h2>Using both</h2>
+    <p class="lead">Each script runs on its own. When both run, the farm becomes part of the base: nothing to wire up, the link is found by itself.</p>
+    <div class="grid g3" style="margin-top:18px">
+      <div class="card"><div class="ic"><span class="i" data-i="menu"></span></div><h4>One build menu</h4><p class="dim">Plots, fields, pens, stables, aviaries and the sea pen show in the build menu under <b>Farming</b>, next to the walls and roofs.</p></div>
+      <div class="card"><div class="ic"><span class="i" data-i="users"></span></div><h4>Base rights</h4><p class="dim">A farm piece inside a base belongs to the base owner. Placing it needs the base's Build right; every member may feed, plant and harvest.</p></div>
+      <div class="card"><div class="ic"><span class="i" data-i="star"></span></div><h4>Builder XP</h4><p class="dim">Planting, harvesting, collecting eggs and milk, catching fish all give Builder XP towards the tech tree.</p></div>
+    </div>
+    <p style="margin-top:16px">The switch lives in Base Building's <code>config/main.lua</code>: <code>Config.FarmSystem.enabled = false</code> turns farming off for
+      the whole server without deleting anything. See <a href="#bb-farm">Farming in a base</a>.</p>
+    <h3>Which one do I need?</h3>
+    <div class="tblwrap"><table class="tbl">
+      <tr><th>You want</th><th>Base Building</th><th>Farm System</th></tr>
+      <tr><td>Players build houses, castles and bases</td><td class="yes">&#10003;</td><td class="no">&ndash;</td></tr>
+      <tr><td>Cooking on a camp fire, a small crop bed and a chicken coop</td><td class="yes">&#10003; built in</td><td class="no">&ndash;</td></tr>
+      <tr><td>Fields, 9 crops, weather growth, a farm shop</td><td class="no">&ndash;</td><td class="yes">&#10003;</td></tr>
+      <tr><td>Cows, pigs, deer, horses, dogs, cats, birds, a sea pen</td><td class="no">&ndash;</td><td class="yes">&#10003;</td></tr>
+      <tr><td>Farm pieces in the build menu, owned by the base, Builder XP</td><td colspan="2" class="yes">&#10003; both</td></tr>
+    </table></div>
+  </div>
+</section>
+
+<section id="home-links">
+  <div class="wrap">
+    <span class="kicker">Help</span>
+    <h2>Support and links</h2>
+    <div class="grid g3" style="margin-top:14px">
+      <div class="card"><h4>Discord</h4><p class="dim">Open a ticket with the F8 or server console line: <a href="https://discord.gg/sBFhxRBJvX">discord.gg/sBFhxRBJvX</a></p></div>
+      <div class="card"><h4>These docs</h4><p class="dim">Everything here is read from the scripts' own config files, so the numbers are the defaults you get.</p></div>
+      <div class="card"><h4>Files</h4><p class="dim">This repository holds the docs only. The scripts come from your purchase (Cfx Keymaster).</p></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ======================================================================================== BASE BUILDING -->
+<div class="tab" data-tab="bb">
+<header class="hero" id="bb">
+  <div class="wrap">
+    <span class="kicker" id="bbKicker">rklbuildbase</span>
+    <h1>Claim land, <span>build anything</span></h1>
+    <p class="lead">Drop a Base Core, claim the square around it and build piece by piece. Every piece is an inventory item made at a
+      workbench; it snaps to floors, posts and walls, wears down over real time and can be raided.</p>
+    <div class="stats" id="bbStats"></div>
+    <div class="cta">
+      <a class="btn prime" href="#bb-install"><span class="i" data-i="down"></span>Install it</a>
+      <a class="btn" href="#bb-house"><span class="i" data-i="home"></span>Build a first house</a>
+      <a class="btn" href="#bb-pieces"><span class="i" data-i="box"></span>Every piece</a>
+      <a class="btn" href="#bb-tech"><span class="i" data-i="star"></span>Tech tree</a>
+    </div>
+    <div class="mosaic" id="bbMosaic">
+      <img src="img/r/mansion_front.webp" alt="Mansion set with a garden: fountain, gazebo, pergola, hedges and a lily pond" data-zoom>
+      <img src="img/r/house_nj_front.webp" alt="Ninja set house with a torii gate" data-zoom loading="lazy">
+      <img src="img/r/castle_stone_gate.webp" alt="Stone castle gatehouse with portcullis" data-zoom loading="lazy">
+      <img src="img/r/house_fn_night.webp" alt="Fantasy set house at night with glowing runes" data-zoom loading="lazy">
+      <img src="img/r/survival_cooking.webp" alt="Cooking stations: camp fire with a spit, BBQ grill, smoking rack" data-zoom loading="lazy">
+    </div>
+  </div>
+</header>
+
+<section id="bb-install" data-grp="Start">
+  <div class="wrap">
+    <span class="kicker">Start</span>
+    <h2>Install</h2>
+    <p class="lead">Two folders: <code>rklbasebuild_props</code> (the models) and <code>rklbuildbase</code> (the script). Tick what your
+      server runs and copy the lines.</p>
+    <div class="tool">
+      <div class="card">
+        <label class="f"><span>Framework</span><select id="bbFw"><option value="es_extended">ESX Legacy</option><option value="qb-core">QBCore</option><option value="qbx_core">Qbox</option></select></label>
+        <label class="chk"><input type="checkbox" id="bbTarget" checked> ox_target (else the own Press E prompt)</label>
+        <label class="f" style="margin-top:10px"><span>Weather script (for the solar panels)</span><select id="bbWeather"><option value="">None / other</option><option>Renewed-Weathersync</option><option>qb-weathersync</option><option>cd_easytime</option></select></label>
+        <p class="dim" style="font-size:13px;margin:8px 0 0">Needed: oxmysql, ox_lib (callbacks only, never its menus), ox_inventory, and one of the frameworks.</p>
+      </div>
+      <div>
+        <div class="code" id="bbCfg"></div>
+        <div class="steps" id="bbSteps">
+          <div class="step"><label class="tick chk"><input type="checkbox"></label><h4>Put the two folders in your resources</h4><p class="dim">Keep the names <code>rklbuildbase</code> and <code>rklbasebuild_props</code>. The props must start before the script.</p></div>
+          <div class="step"><label class="tick chk"><input type="checkbox"></label><h4>Add the items to ox_inventory</h4><p class="dim">Paste the entries from <code>install/ox_inventory_items</code> into <code>ox_inventory/data/items.lua</code> (skip items your server already has, like <code>water</code> or <code>wood</code>) and copy <code>install/ox_images/*.png</code> into <code>ox_inventory/web/images/</code>.</p></div>
+          <div class="step"><label class="tick chk"><input type="checkbox"></label><h4>Database: nothing to run</h4><p class="dim">The tables are made and updated when the resource starts (MySQL 8 or MariaDB). <code>install/pbuild.sql</code> only shows them.</p></div>
+          <div class="step"><label class="tick chk"><input type="checkbox"></label><h4>Restart and try it</h4><p class="dim">Restart the server (new models load cleanly on a full restart). Give yourself a core from the console: <code>givebuild 1 base_core 1</code>, then press <kbd>F6</kbd>.</p></div>
+        </div>
+        <div class="progress"><i id="bbProg"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="bb-tour" data-grp="Start">
+  <div class="wrap">
+    <span class="kicker">The screens</span>
+    <h2>A tour of the UI</h2>
+    <p class="lead">Every panel of the script, as players see it. Click a picture to see it full size.</p>
+    <div class="tour">
+      <div class="shot" id="bbShot"><img alt=""></div>
+      <div class="card tourbox" id="bbTourBox"></div>
+    </div>
+    <div class="thumbs" id="bbThumbs"></div>
+  </div>
+</section>
+
+<section id="bb-keys" data-grp="Start">
+  <div class="wrap">
+    <span class="kicker">Controls</span>
+    <h2>Keys</h2>
+    <p class="lead">Click a key. Players can rebind the menu keys in GTA's settings (Key Bindings &rarr; FiveM).</p>
+    <div class="kb">
+      <div class="keys" id="bbKeys"></div>
+      <div class="card tourbox" id="bbKeyBox"><span class="num">Click a key</span><h4>Keys</h4><p class="dim">Orange = menus, blue = while placing a piece, green = actions.</p></div>
+    </div>
+    <div class="legend"><span><i style="background:#ffb84d"></i>Menus</span><span><i style="background:#5fa8d3"></i>Placing</span><span><i style="background:#46c389"></i>Actions</span></div>
+  </div>
+</section>
+
+<section id="bb-house" data-grp="Build">
+  <div class="wrap">
+    <span class="kicker">Walkthrough</span>
+    <h2>Build a first house</h2>
+    <p class="lead">The order the pieces go together in. Each piece snaps to the one before it.</p>
+    <div class="stepper">
+      <div><div class="pic" id="hsPic"><img alt=""></div><div class="sbar" id="hsBar"></div></div>
+      <div class="card" id="hsBox"></div>
+    </div>
+  </div>
+</section>
+
+<section id="bb-base" data-grp="Build">
+  <div class="wrap">
+    <span class="kicker">Base Core</span>
+    <h2>Your land</h2>
+    <p class="lead">The Base Core claims a square around it. Only the owner and members with rights build inside it. Upgrading the base grows
+      the square and swaps the core for a bigger model.</p>
+    <div class="card" style="margin-top:16px">
+      <div class="seg" id="coreSeg"></div>
+      <div class="coremap" style="margin-top:14px">
+        <svg id="coreMap" viewBox="0 0 400 400" role="img" aria-label="The claimed square drawn to scale with 4 m floor tiles"></svg>
+        <div><div class="pic"><img id="corePic" alt=""></div><div id="coreInfo" style="margin-top:12px"></div></div>
+      </div>
+    </div>
+    <ul class="plain" style="margin-top:14px" id="coreRules"></ul>
+  </div>
+</section>
+
+<section id="bb-members" data-grp="Build">
+  <div class="wrap">
+    <span class="kicker">Members</span>
+    <h2>Members and rights</h2>
+    <p class="lead">Base panel &rarr; <b>Invite</b>: pick a player near you, pick a role or tick the rights, confirm. The player gets a prompt
+      and must accept. Click a role to see what it allows.</p>
+    <div class="seg" id="rankSeg" style="margin-top:14px"></div>
+    <div class="tblwrap"><table class="tbl matrix" id="rightsTbl"></table></div>
+    <p class="dim" style="margin-top:10px">A member with <b>Manage members</b> can invite and edit others, never above their own rights. Pieces placed inside a base belong to the base owner.</p>
+  </div>
+</section>
+
+<section id="bb-pieces" data-grp="Build">
+  <div class="wrap">
+    <span class="kicker">Catalogue</span>
+    <h2>Every piece</h2>
+    <p class="lead">All buildable pieces with their pictures. Click one for its recipe, HP, decay time and the technology that unlocks it.</p>
+    <div class="toolbar">
+      <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="text" id="pcSearch" placeholder="Search a piece, e.g. door, lantern, roof"></div>
+      <select id="pcBench"><option value="">Any workbench</option></select>
+      <select id="pcTier"><option value="">Any tier</option><option value="wood">Wood</option><option value="stone">Stone</option><option value="steel">Steel</option></select>
+      <span class="count" id="pcCount"></span>
+    </div>
+    <div class="groups" id="pcCats"></div>
+    <div class="items" id="pcGrid"></div>
+    <div class="more"><button class="btn" id="pcMore">Show more</button></div>
+  </div>
+</section>
+
+<section id="bb-sets" data-grp="Build">
+  <div class="wrap">
+    <span class="kicker">Looks</span>
+    <h2>Building sets</h2>
+    <p class="lead">Every set has the parts for a whole house and snaps like the kit, so sets mix. Turn a set off in <code>config/themes.lua</code>.</p>
+    <div class="seg" id="setSeg" style="margin-top:14px"></div>
+    <div class="gal" id="setGal">
+      <div><div class="main"><img alt=""></div><div class="thumbs"></div></div>
+      <div class="side card"></div>
+    </div>
+  </div>
+</section>
+
+<section id="bb-tech" data-grp="Grow">
+  <div class="wrap">
+    <span class="kicker">Progress</span>
+    <h2>Builder level and tech tree</h2>
+    <p class="lead">Placing, crafting, repairing, reinforcing, cooking and farming give Builder XP. Every level gives Technology Points; a
+      technology unlocks its pieces in the build menu, the shop, the benches and the build wheel. Move the slider to see what a level opens.</p>
+    <div class="tool">
+      <div class="card">
+        <label class="f"><span>Builder level: <b id="tkLvlV"></b></span><input type="range" id="tkLvl" min="1" value="1"></label>
+        <div id="tkInfo"></div>
+        <h4 style="margin-top:14px">XP per action</h4>
+        <div id="tkXp" class="dim" style="font-size:13.5px"></div>
+      </div>
+      <div><div class="tree" id="tkTree"></div></div>
+    </div>
+    <p class="dim" style="margin-top:12px">The first time a player is seen, every technology they already built with is unlocked free. Admin build mode ignores all locks.
+      Admins give XP with <code>buildxp &lt;serverId&gt; &lt;amount&gt;</code>. Turn the whole system off with <code>Config.Progression.enabled = false</code>.</p>
+  </div>
+</section>
+
+<section id="bb-defense" data-grp="Grow">
+  <div class="wrap">
+    <span class="kicker">Defense</span>
+    <h2>Turrets and traps</h2>
+    <p class="lead">Turrets pick targets by themselves, warn with a red laser, then fire real shots, never through walls. Base members can man
+      any of them (Power right): the head follows your camera and left mouse fires.</p>
+    <div class="tblwrap"><table class="tbl" id="turTbl"></table></div>
+    <h3>Who gets shot?</h3>
+    <div class="tool">
+      <div class="card">
+        <label class="f"><span>The one near the turret is</span><select id="shWho">
+          <option value="owner">the base owner</option><option value="member">a base member</option><option value="admin">an admin in admin build mode</option>
+          <option value="player" selected>another player</option><option value="npc">a hostile NPC (zombie, gang that hates you)</option><option value="calm">a calm NPC</option></select></label>
+        <label class="chk"><input type="checkbox" id="shRaid" checked> Raids are on (<code>Config.Raid.enabled</code>)</label>
+        <label class="chk"><input type="checkbox" id="shOnline" checked> The base owner is online</label>
+        <label class="chk"><input type="checkbox" id="shNear"> A base member is near the base</label>
+      </div>
+      <div><div class="result" id="shRes"></div>
+        <p class="dim" style="margin-top:10px;font-size:13.5px">Razor wire, the spike barricade and the electric fence hurt on contact; spikes and the czech hedgehog pop tyres.
+          Ammo, power and fire rate are checked by the server.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="bb-power" data-grp="Grow">
+  <div class="wrap">
+    <span class="kicker">Electricity</span>
+    <h2>Power network</h2>
+    <p class="lead">Lights, the electric stove, the Crystal and Tesla towers, the Rocket Tower and the electric fence need power. Power runs from a
+      source to a junction box; the box powers what is linked to it, and a cable is drawn to every appliance.</p>
+    <div class="flow">
+      <div class="fbox"><b>Source</b><span>Generator (fuel), Solar Panel, Wind Turbine</span></div><div class="arr">&rarr;</div>
+      <div class="fbox"><b>Power Pole</b><span>wires between poles hang overhead</span></div><div class="arr">&rarr;</div>
+      <div class="fbox"><b>Junction Box</b><span>links appliances, shows the load</span></div><div class="arr">&rarr;</div>
+      <div class="fbox"><b>Appliances</b><span>lights, stove, towers, fence</span></div>
+    </div>
+    <h3>Will it trip?</h3>
+    <div class="tool">
+      <div class="card">
+        <label class="f"><span>Solar Panels with charge: <b id="pwSolV"></b></span><input type="range" id="pwSol" min="0" max="6" value="1"></label>
+        <label class="f"><span>Wind Turbines: <b id="pwWindV"></b></span><input type="range" id="pwWind" min="0" max="6" value="0"></label>
+        <label class="chk"><input type="checkbox" id="pwGen"> A generator with fuel is running</label>
+        <label class="f" style="margin-top:8px"><span>Appliances switched on: <b id="pwAppV"></b></span><input type="range" id="pwApp" min="0" max="30" value="4"></label>
+      </div>
+      <div><div class="result" id="pwRes"></div>
+        <ul class="plain dim" style="margin-top:12px;font-size:14px" id="pwNotes"></ul></div>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <figure class="card" style="margin:0"><img src="img/r/survival_power_detail.webp" alt="Solar panel, wind turbine, generator and junction box" loading="lazy" data-zoom style="border-radius:8px"><figcaption class="dim" style="margin-top:8px;font-size:13px">Solar panel, wind turbine and the generator.</figcaption></figure>
+      <figure class="card" style="margin:0"><img src="img/r/survival_camp.webp" alt="A camp with a solar panel, a wind turbine, power poles, string lights and lamps" loading="lazy" data-zoom style="border-radius:8px"><figcaption class="dim" style="margin-top:8px;font-size:13px">Poles carry the wires overhead; cables to the appliances run at right angles along walls and the ground (<code>Config.Electric.route</code>).</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="bb-cook" data-grp="Grow">
+  <div class="wrap">
+    <span class="kicker">Survival</span>
+    <h2>Cooking</h2>
+    <p class="lead">E on a station &rarr; <b>Cook</b>. Light the fire with firewood, put a recipe on, and the food sits on the station and turns
+      raw &rarr; cooked &rarr; burnt for everyone, with GTA's own fire, steam and smoke. Take it off in time.</p>
+    <div class="seg" id="ckSeg" style="margin-top:14px"></div>
+    <div class="tblwrap"><table class="tbl" id="ckTbl"></table></div>
+    <div class="card" style="margin-top:14px" id="ckLine"></div>
+    <p class="dim" style="margin-top:10px">Recipes accept alternatives (<code>{ { 'raw_meat', 'beast_meat' }, 1 }</code>), so one list works with different servers' item names; an item your inventory does not have is skipped.</p>
+  </div>
+</section>
+
+<section id="bb-decay" data-grp="Keep it">
+  <div class="wrap">
+    <span class="kicker">Upkeep</span>
+    <h2>Decay and repair</h2>
+    <p class="lead">Every piece loses HP over real time, offline too. Pick a piece to see how long it lasts and what a repair costs.</p>
+    <div class="tool">
+      <div class="card">
+        <label class="f"><span>Piece</span><select id="dcItem"></select></label>
+        <label class="f"><span>Tier</span><select id="dcTier"><option value="wood">Wood</option><option value="stone">Stone</option><option value="steel">Steel</option></select></label>
+        <label class="f"><span>HP left now: <b id="dcHpV"></b></span><input type="range" id="dcHp" min="1" max="100" value="100"></label>
+      </div>
+      <div><div class="result" id="dcRes"></div></div>
+    </div>
+    <div class="grid g3" style="margin-top:16px" id="dcCards"></div>
+  </div>
+</section>
+
+<section id="bb-raid" data-grp="Keep it">
+  <div class="wrap">
+    <span class="kicker">Raids</span>
+    <h2>Raids and exports</h2>
+    <p class="lead">Base Building does not decide how pieces get hurt: your weapons, explosives or raid script call an export. With
+      <code>Config.Raid.ownerMustBeOnline</code> a base can only be damaged while its owner is online.</p>
+    <div class="code" data-lang="lua"><pre>-- is this entity a build piece? (piece id or false)
+local id = exports.rklbuildbase:IsBuilding(entity)
+
+-- damage a piece you hit (entity or id)
+exports.rklbuildbase:DamageBuilding(entity, 40)
+exports.rklbuildbase:DamageBuildingById(id, 40)</pre></div>
+    <ul class="plain" style="margin-top:14px">
+      <li><b>Siege Rope</b> (crafted, used from the inventory): stand outside a castle wall, gatehouse or tower and use it. A hook catches the battlements and anyone can climb it onto the wall walk. It falls after <span data-v="rope"></span>; someone with rights on that base can cut it from the top (<kbd>G</kbd>).</li>
+      <li>Doors and storage lock with a passcode keypad. The <b>Master key</b> right opens every lock.</li>
+      <li>Rain stops for you under your own roof (every ray straight up hits a build piece).</li>
+    </ul>
+  </div>
+</section>
+
+<section id="bb-farm" data-grp="Keep it">
+  <div class="wrap">
+    <span class="kicker">Farming</span>
+    <h2>Farming in a base</h2>
+    <p class="lead">Base Building has three small farming pieces of its own, and links with the <a href="#fm">Farm System</a> for the rest.</p>
+    <div class="grid g3" style="margin-top:16px">
+      <div class="card"><h4>Rain Collector</h4><p class="dim">Fills with water over real time. E &rarr; <b>Take water</b>.</p></div>
+      <div class="card"><h4>Crop Bed</h4><p class="dim">Six spots: pick a seed and click a spot (a seed + one water). You see it sprout, grow and ripen; <b>Harvest</b> gives 2-5 vegetables and maybe the seed back.</p></div>
+      <div class="card"><h4>Chicken Coop</h4><p class="dim">Put up to 4 hens in (a live chicken each); they walk in the run and each lays an egg every 20 minutes.</p></div>
+    </div>
+    <h3>The Farm System switch</h3>
+    <p class="dim">In <code>config/main.lua</code>, <code>Config.FarmSystem</code> (needs rklfarmsystem 1.4 or newer):</p>
+    <div class="tblwrap"><table class="tbl" id="fsTbl"></table></div>
+  </div>
+</section>
+
+<section id="bb-config" data-grp="Server">
+  <div class="wrap">
+    <span class="kicker">Configuration</span>
+    <h2>Config files</h2>
+    <p class="lead">Everything you would change is in <code>config/</code>. The code in <code>client/</code>, <code>server/</code>, <code>shared/</code> needs no edits.</p>
+    <div class="tblwrap"><table class="tbl">
+      <tr><th>File</th><th>What is in it</th></tr>
+      <tr><td><code>config/main.lua</code></td><td>Framework, keys, interaction mode, base sizes and levels, permissions and roles, decay, raids, doors, electricity, siege rope, workbenches and recipes, tiers, money for the shop, the Farm System switch</td></tr>
+      <tr><td><code>config/buildables.lua</code></td><td>Every kit piece: model, snapping, size, price, category</td></tr>
+      <tr><td><code>config/themes.lua</code></td><td>Halloween, Survival, Fantasy, Mansion, Garden and Ninja sets (one switch per set)</td></tr>
+      <tr><td><code>config/interiors.lua</code></td><td>The 9 interior sets (furniture and decor per room)</td></tr>
+      <tr><td><code>config/nature.lua</code></td><td>GTA trees, plants, potted plants and rocks</td></tr>
+      <tr><td><code>config/defense.lua</code></td><td>Turrets, element towers, rocket tower, electric fence, spikes</td></tr>
+      <tr><td><code>config/survival.lua</code></td><td>Cooking stations, farming pieces, solar / wind, lights, shelter, farming settings</td></tr>
+      <tr><td><code>config/cooking.lua</code></td><td>What each station cooks, cook and burn times, food items (hunger, thirst), fire and smoke effects, animations</td></tr>
+      <tr><td><code>config/progression.lua</code></td><td>Builder XP, levels, Technology Points, the tech tree, the build wheel key</td></tr>
+      <tr><td><code>config/server_currency.lua</code></td><td>Your own money (custom currencies), server side</td></tr>
+      <tr><td><code>html/style.css</code></td><td>The UI colours are tokens in <code>:root</code></td></tr>
+    </table></div>
+    <h3>Money</h3>
+    <p class="dim"><code>Config.Currencies</code> lists what the shop and base upgrades take: <code>cash</code>, <code>bank</code>, or your own coin (<code>kind = 'custom'</code>, with its get / remove / add functions in <code>config/server_currency.lua</code>).
+      The shop's Buy tab is for admins only by default (<code>Config.ShopAdminOnly</code>); players craft at workbenches.</p>
+    <h3>Performance</h3>
+    <ul class="plain dim">
+      <li>The server keeps every piece in memory in a spatial grid; the database is only written to.</li>
+      <li>Players' games create pieces within <b data-v="stream"></b> of them, a few per tick; lights and cables only near you.</li>
+      <li>Door, light, switch and fire states are sent to everyone, with a full resync every 60 seconds.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="bb-admin" data-grp="Server">
+  <div class="wrap">
+    <span class="kicker">Admins</span>
+    <h2>Admin commands</h2>
+    <div class="tblwrap"><table class="tbl">
+      <tr><th>Command</th><th>What it does</th></tr>
+      <tr><td><code>givebuild &lt;serverId&gt; &lt;item&gt; [amount]</code></td><td>Give build items (server console, or the ACE <code>command.givebuild</code>)</td></tr>
+      <tr><td><code>buildxp &lt;serverId&gt; &lt;amount&gt;</code></td><td>Give Builder XP</td></tr>
+      <tr><td><code>/bbsky RAIN 23</code> &middot; <code>/bbsky auto</code></td><td>Test a weather and hour for the solar panels; <code>auto</code> goes back to the real ones</td></tr>
+      <tr><td>Admin build mode</td><td>Build anywhere, no materials for reinforce / repair / upgrade, every technology open</td></tr>
+    </table></div>
+    <p class="dim" style="margin-top:10px">Admins are the framework's admin groups (<span data-v="admins"></span>) or the ACE above.</p>
+  </div>
+</section>
+
+<section id="bb-faq" data-grp="Server">
+  <div class="wrap">
+    <span class="kicker">Help</span>
+    <h2>Problems and FAQ</h2>
+    <div class="faq">
+      <details><summary>Pieces are invisible or show as boxes</summary><div><b>rklbasebuild_props</b> must be started before <b>rklbuildbase</b>, and new models load cleanly on a full server restart.</div></details>
+      <details><summary>"No framework found" in the console</summary><div>Start <b>es_extended</b>, <b>qb-core</b> or <b>qbx_core</b> before rklbuildbase, or set <code>Config.Framework</code> to <code>'esx'</code>, <code>'qb'</code> or <code>'qbox'</code>.</div></details>
+      <details><summary>The build menu is empty</summary><div>The player has no unlocked pieces in their inventory. Pieces are crafted at workbenches; the menu shows what you carry and what you can craft. Locked pieces show only in the Technology tab.</div></details>
+      <details><summary>"Too steep here"</summary><div>The ground under the piece is more uneven than it can lean. Most pieces lean up to their tilt and fit slopes of about 10-12 degrees; flatten the spot or move a little.</div></details>
+      <details><summary>Lights do not turn on</summary><div>Lights need a cable from a junction box on a live network. Check the box's Power panel: a network with too many appliances on solar / wind trips until you switch some off or run a generator.</div></details>
+      <details><summary>Can players build anywhere?</summary><div>No: with <code>Config.Base.required = true</code> they can only build inside a base they own or are a member of. One core per player (admins exempt).</div></details>
+      <details><summary>Old bases after an update</summary><div>Upgrading from 1.x resets every piece's decay clock once, so old bases do not vanish on the first start.</div></details>
+    </div>
+  </div>
+</section>
+
+<section id="bb-changelog" data-grp="Server">
+  <div class="wrap">
+    <span class="kicker">Versions</span>
+    <h2>Changelog</h2>
+    <div class="log">
+      <div class="v"><h4>2.18</h4><ul><li>Current version.</li></ul></div>
+      <div class="v"><h4>2.17</h4><ul><li>Roofs fixed, a whole Kawara hip roof for the Ninja set, the Garden Fish Pond with swimming koi and bass.</li></ul></div>
+      <div class="v"><h4>2.16</h4><ul><li>Interior sets: Bedroom, Living Room, Dining + Cafe, Kitchen, Bathroom, Study, Shop + Alchemy, Smithy, Great Hall. Sit and lie down.</li></ul></div>
+      <div class="v"><h4>2.15</h4><ul><li>Ninja set with sliding shoji doors and windows.</li></ul></div>
+      <div class="v"><h4>2.14</h4><ul><li>The Farm System switch (<code>Config.FarmSystem</code>).</li></ul></div>
+      <div class="v"><h4>2.13</h4><ul><li>Pieces fit uneven ground; deeper pads for the big pieces; tidy cable routes; solar battery.</li></ul></div>
+      <div class="v"><h4>2.11</h4><ul><li>Builder level and tech tree; stone and steel pieces as their own items.</li></ul></div>
+      <div class="v"><h4>2.10</h4><ul><li>Survival: cooking with visible food, farming, solar and wind power, lights, shelter.</li></ul></div>
+      <div class="v"><h4>2.7 - 2.9</h4><ul><li>Triangle pieces, arches and garage, castle, hip roofs, walkways, manned turrets.</li></ul></div>
+      <div class="v"><h4>2.1 - 2.6</h4><ul><li>Halloween / Survival / Fantasy sets, defenses, Base Core per level, Mansion and Garden, stairs, element towers, stair tower and ladders.</li></ul></div>
+      <div class="v"><h4>2.0</h4><ul><li>Rights per member, real decay, light sync, ESX Legacy / QBCore / Qbox.</li></ul></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ======================================================================================== FARM SYSTEM -->
+<div class="tab" data-tab="fm">
+<header class="hero" id="fm">
+  <div class="wrap">
+    <span class="kicker" id="fmKicker">rklfarmsystem</span>
+    <h1>Grow, raise, <span>look after</span></h1>
+    <p class="lead">Plant a field and watch it grow, even while you are offline. Keep farm animals, look after horses, dogs, cats and hawks,
+      fly birds in a walk-in aviary and raise fish and sharks in a floating sea pen. Everything runs on real time on the server.</p>
+    <div class="stats" id="fmStats"></div>
+    <div class="cta">
+      <a class="btn prime" href="#fm-install"><span class="i" data-i="down"></span>Install it</a>
+      <a class="btn" href="#fm-crops"><span class="i" data-i="leaf"></span>Crops and growth</a>
+      <a class="btn" href="#fm-animals"><span class="i" data-i="paw"></span>Animals</a>
+      <a class="btn" href="#fm-sea"><span class="i" data-i="fish"></span>Sea pen planner</a>
+    </div>
+    <div class="mosaic">
+      <img src="img/ui/f-field.webp" alt="The Large Field panel: soil, fertilizer, 24 spots with growing crops, seeds" data-zoom>
+      <img src="img/r/farm_overview.webp" alt="Garden plots, a field, a cattle paddock and a hen house" data-zoom loading="lazy">
+      <img src="img/r/rkl_farm_stable.webp" alt="Horse Stable" data-zoom loading="lazy">
+      <img src="img/r/rkl_farm_flightcage.webp" alt="Flight Aviary, a walk-in cage" data-zoom loading="lazy">
+      <img src="img/r/rkl_farm_seapen.webp" alt="Sea Pen, a floating pen with a net" data-zoom loading="lazy">
+    </div>
+  </div>
+</header>
+
+<section id="fm-install" data-grp="Start">
+  <div class="wrap">
+    <span class="kicker">Start</span>
+    <h2>Install</h2>
+    <p class="lead">One folder, <code>rklfarmsystem</code>. The models and the horses are inside it.</p>
+    <div class="tool">
+      <div class="card">
+        <label class="f"><span>Framework</span><select id="fmFw"><option value="es_extended">ESX Legacy</option><option value="qb-core">QBCore</option><option value="qbx_core">Qbox</option></select></label>
+        <label class="chk"><input type="checkbox" id="fmOx" checked> ox_inventory (else the framework's inventory)</label>
+        <label class="chk"><input type="checkbox" id="fmBb"> RKL Base Building</label>
+        <label class="f" style="margin-top:10px"><span>Weather script</span><select id="fmWeather"><option value="">None / other</option><option>Renewed-Weathersync</option><option>qb-weathersync</option><option>cd_easytime</option><option>vSync</option></select></label>
+      </div>
+      <div>
+        <div class="code" id="fmCfg"></div>
+        <div class="steps" id="fmSteps">
+          <div class="step"><label class="tick chk"><input type="checkbox"></label><h4>Put rklfarmsystem in your resources</h4><p class="dim">After <code>ox_lib</code>, <code>oxmysql</code> and your framework. With Base Building, the start order does not matter: the farm waits up to 15 s for it.</p></div>
+          <div class="step"><label class="tick chk"><input type="checkbox"></label><h4>Add the items</h4><p class="dim">Copy the items from <code>install/ox_inventory_items</code> into <code>ox_inventory/data/items.lua</code> and <code>install/ox_images/*.png</code> into <code>ox_inventory/web/images/</code>. ESX / QB inventories: add the same names to your items.</p></div>
+          <div class="step"><label class="tick chk"><input type="checkbox"></label><h4>Place the Farm Supply</h4><p class="dim">Set the shop ped in <code>config/shop.lua</code> (default: the Grapeseed farm), or turn the shop off.</p></div>
+          <div class="step"><label class="tick chk"><input type="checkbox"></label><h4>Restart and try it</h4><p class="dim">The table <code>rklfarm_objects</code> is made on the first start. <code>/farmgive all</code> gives every piece, seeds, feed and animals for a test.</p></div>
+        </div>
+        <div class="progress"><i id="fmProg"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="fm-tour" data-grp="Start">
+  <div class="wrap">
+    <span class="kicker">The screens</span>
+    <h2>The farm panels</h2>
+    <p class="lead">Walk up to a piece and press <kbd>E</kbd>: each piece opens its own panel. Click a picture to see it full size.</p>
+    <div class="tour">
+      <div class="shot" id="fmShot"><img alt=""></div>
+      <div class="card tourbox" id="fmTourBox"></div>
+    </div>
+    <div class="thumbs" id="fmThumbs"></div>
+  </div>
+</section>
+
+<section id="fm-pieces" data-grp="Farm">
+  <div class="wrap">
+    <span class="kicker">Pieces</span>
+    <h2>Farm pieces</h2>
+    <p class="lead">One structure per animal: a structure refuses every other kind. Limits are per player (the base owner when linked), all in <code>config/main.lua</code>.</p>
+    <div class="items" id="stGrid" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr))"></div>
+    <p class="dim" style="margin-top:12px">Placing: a ghost follows your aim, <kbd>Q</kbd> / <kbd>E</kbd> turn it. Pieces lean with the slope (plots and fields up to 12&deg;) and their boards, earth banks and posts go into the ground; too uneven = "too steep". Not in water, except the Sea Pen, which only goes on GTA water.</p>
+  </div>
+</section>
+
+<section id="fm-crops" data-grp="Farm">
+  <div class="wrap">
+    <span class="kicker">Crops</span>
+    <h2>Crops and growth</h2>
+    <p class="lead">A Garden Plot has 9 spots, a Large Field 24. Plant, water, fertilize, harvest. Growth runs on the server clock, so crops grow
+      while the owner is offline and across restarts.</p>
+    <div class="tblwrap"><table class="tbl" id="cropTbl"></table></div>
+    <h3>How long until ripe?</h3>
+    <div class="tool">
+      <div class="card">
+        <label class="f"><span>Crop</span><select id="grCrop"></select></label>
+        <label class="f"><span>Weather</span><select id="grWeather"></select></label>
+        <label class="f"><span>Watering</span><select id="grWater"><option value="keep">Kept wet (watered when dry)</option><option value="once">Watered once at planting</option><option value="never">Never watered</option></select></label>
+        <label class="chk"><input type="checkbox" id="grFert"> Fertilized at planting</label>
+      </div>
+      <div><div class="result" id="grRes"></div>
+        <ul class="plain dim" style="margin-top:12px;font-size:14px" id="grNotes"></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="fm-animals" data-grp="Farm">
+  <div class="wrap">
+    <span class="kicker">Animals</span>
+    <h2>Animals</h2>
+    <p class="lead">Fill the trough with what the kind eats. Fed animals make their product and fertilizer, two adults breed, young ones grow up.
+      Sell from the panel (young ones for half), butcher the farm animals, or take a grown farm animal out again.</p>
+    <div class="seg" id="anSeg" style="margin-top:14px"></div>
+    <div class="tblwrap"><table class="tbl" id="anTbl"></table></div>
+  </div>
+</section>
+
+<section id="fm-care" data-grp="Farm">
+  <div class="wrap">
+    <span class="kicker">Care</span>
+    <h2>Animals you look after</h2>
+    <p class="lead">Horses, dogs, cats and hawks have hunger, thirst, clean, happy and bond (0-100) and a name you choose. Their structure has a water
+      store next to the trough. The stats run on real time on the server, offline too.</p>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card"><h4>What raises them</h4><div class="tblwrap" style="margin-top:6px"><table class="tbl" id="careTbl"></table></div></div>
+      <div class="card"><h4>The rules</h4><ul class="plain dim" id="careRules" style="font-size:14px"></ul></div>
+    </div>
+    <h3>Horses and RKL Mounts</h3>
+    <p class="dim">The stable's Foal, Yearling and Adult are the script's own horse models. With RKL Mounts running, a grown horse with bond
+      <b data-v="mountBond"></b>+ can be <b>registered as a mount</b>: it leaves the stable and joins the player's mounts (<code>/getmount</code>); its speed comes from the bond.
+      Without RKL Mounts the stable works the same, only registering is refused.</p>
+  </div>
+</section>
+
+<section id="fm-birds" data-grp="Farm">
+  <div class="wrap">
+    <span class="kicker">Birds</span>
+    <h2>Birds, falconry and finds</h2>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card"><h4>Pigeon Loft, Hawk Mews, Aviary</h4><p class="dim">GTA's own birds sit on the perches of their structure and feed on the ground. The Aviary has a section per kind with its own room (3 crows, 3 seagulls, 3 cormorants). The cormorant fishes.</p></div>
+      <div class="card"><h4>Flight Aviary</h4><p class="dim">A big walk-in cage for 8 birds of one kind (the first one decides): they fly loops, bank into the turns, glide down to a free perch, sit a while and take off again.</p></div>
+    </div>
+    <h3>Falconry</h3>
+    <p class="dim" id="huntTxt"></p>
+    <div class="tblwrap"><table class="tbl" id="huntTbl"></table></div>
+    <h3>Finds</h3>
+    <p class="dim">Fed animals that are happy enough find things and pile them up in their structure; collect them from the panel. Now and then a big dog walks off, sniffs about with the dirt flying, points and goes back to sit.</p>
+    <div class="seg" id="fdSeg" style="margin-top:6px"></div>
+    <div class="tblwrap"><table class="tbl" id="fdTbl"></table></div>
+  </div>
+</section>
+
+<section id="fm-sea" data-grp="Farm">
+  <div class="wrap">
+    <span class="kicker">Sea Pen</span>
+    <h2>Sea pen planner</h2>
+    <p class="lead">A floating pen with a net, placed only on GTA water (the sea or a lake). GTA's own sea animals swim in it. Each kind takes room
+      and needs deep enough water. Add animals to see if they fit.</p>
+    <div class="tool">
+      <div class="card">
+        <label class="f"><span>Water depth where the pen floats: <b id="spDepthV"></b></span><input type="range" id="spDepth" min="2" max="12" step="0.5" value="6"></label>
+        <div class="plist" id="spList"></div>
+      </div>
+      <div><div class="result" id="spRes"></div><div class="pen" id="spPen"></div>
+        <div class="tblwrap"><table class="tbl" id="seaTbl"></table></div></div>
+    </div>
+    <p class="dim" style="margin-top:10px">Fish and stingrays eat from the grain store (fish feed); sharks, dolphins and orcas from the meat store (fish, raw meat).
+      Catch grown fish, sell the rest; two grown fish breed.</p>
+  </div>
+</section>
+
+<section id="fm-shop" data-grp="Farm">
+  <div class="wrap">
+    <span class="kicker">Farm Supply</span>
+    <h2>The farm shop</h2>
+    <p class="lead">A shop ped (Grapeseed by default) sells seeds, animals, birds, fry, sea animals, feed, hay, pet food, tools and every farm piece,
+      buys your produce, and mills wheat and corn into feed and hay. Money: <code data-v="account"></code> (<code>Config.Account</code>).</p>
+    <div class="seg" id="shSeg" style="margin-top:14px"></div>
+    <div class="tblwrap"><table class="tbl" id="shTbl"></table></div>
+  </div>
+</section>
+
+<section id="fm-weather" data-grp="Server">
+  <div class="wrap">
+    <span class="kicker">Weather</span>
+    <h2>Weather</h2>
+    <p class="lead">The farm never changes the sky: it only reads your weather script. Wet soil grows at full speed, dry soil slower; rain waters
+      every field, sun dries them, snow and cold slow growth.</p>
+    <div class="grid g2" style="margin-top:16px">
+      <div><h4>Weather effects</h4><div class="tblwrap"><table class="tbl" id="wxTbl"></table></div></div>
+      <div><h4>Where it reads the weather</h4><div class="tblwrap"><table class="tbl" id="wxSrc"></table></div>
+        <p class="dim" style="margin-top:10px;font-size:14px">Your own script: add one line to <code>Config.Weather.sources</code>, or push it:</p>
+        <div class="code" data-lang="lua"><pre>exports.rklfarmsystem:SetWeather('RAIN')</pre></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="fm-link" data-grp="Server">
+  <div class="wrap">
+    <span class="kicker">Links</span>
+    <h2>With Base Building</h2>
+    <p class="lead">Optional. When rklbuildbase 2.14+ runs, its <code>Config.FarmSystem</code> holds the switch and these options for both scripts;
+      the values in the farm's <code>Config.Link</code> are used only without it.</p>
+    <div class="tblwrap"><table class="tbl" id="lkTbl"></table></div>
+  </div>
+</section>
+
+<section id="fm-config" data-grp="Server">
+  <div class="wrap">
+    <span class="kicker">Configuration</span>
+    <h2>Config files</h2>
+    <div class="tblwrap"><table class="tbl">
+      <tr><th>File</th><th>What is in it</th></tr>
+      <tr><td><code>config/main.lua</code></td><td>Language (<code>en</code> / <code>tl</code>), framework, shop money, admins, the Base Building link, the Press E prompt, animations, placement, limits per player, ranges, weather sources</td></tr>
+      <tr><td><code>config/structures.lua</code></td><td>Every farm piece: model, kind, animals it takes, capacity, spots, perches</td></tr>
+      <tr><td><code>config/crops.lua</code></td><td>The 9 crops (seed, yield, time) and the plot rules (water, fertilizer, dry growth)</td></tr>
+      <tr><td><code>config/animals.lua</code></td><td>Every animal: diet, product, butcher, sell price, grow and breed times</td></tr>
+      <tr><td><code>config/care.lua</code></td><td>Care stats, brush / pet / treat / muck, bond, falconry, the RKL Mounts link</td></tr>
+      <tr><td><code>config/finds.lua</code></td><td>What dogs, crows, pigeons and seagulls find, and how often</td></tr>
+      <tr><td><code>config/sea.lua</code></td><td>The sea pen's animals: room, depth, diet, time, sell</td></tr>
+      <tr><td><code>config/shop.lua</code></td><td>Farm Supply: position, buy, sell and mill lists</td></tr>
+      <tr><td><code>locales/en.lua</code>, <code>tl.lua</code></td><td>Every text, English and Tagalog</td></tr>
+    </table></div>
+    <h3>Performance</h3>
+    <ul class="plain dim" id="fmPerf"></ul>
+  </div>
+</section>
+
+<section id="fm-admin" data-grp="Server">
+  <div class="wrap">
+    <span class="kicker">Admins</span>
+    <h2>Admin commands</h2>
+    <div class="tblwrap"><table class="tbl">
+      <tr><th>Command</th><th>What it does</th></tr>
+      <tr><td><code>/farmadmin</code></td><td>Use or pack up anyone's pieces, place without items or limits</td></tr>
+      <tr><td><code>/farmgive &lt;item|all&gt; [n]</code></td><td>Give farm items (<code>all</code>: every piece, seeds, feed, fry and animals)</td></tr>
+      <tr><td><code>/farmweather [RAIN|EXTRASUNNY|...|auto]</code></td><td>Pretend a weather for the farms only (test rain watering; the sky is not touched). No argument: show the farm weather and where it came from</td></tr>
+      <tr><td><code>/farmgrow &lt;minutes&gt;</code></td><td>Move every farm piece within 50 m on by that many minutes (test growth)</td></tr>
+    </table></div>
+    <p class="dim" style="margin-top:10px">Admins: the framework groups <span data-v="fmAdmins"></span>, or the ACE <code>command.farmadmin</code>.</p>
+  </div>
+</section>
+
+<section id="fm-faq" data-grp="Server">
+  <div class="wrap">
+    <span class="kicker">Help</span>
+    <h2>Problems and FAQ</h2>
+    <div class="faq">
+      <details><summary>Crops do not grow while it rains</summary><div>The farm reads the weather from your weather script. Check with <code>/farmweather</code> where it comes from; add your script to <code>Config.Weather.sources</code> or push it with <code>SetWeather</code>.</div></details>
+      <details><summary>"Belongs in: Pig Sty"</summary><div>An animal from an older version sits in the wrong structure. It keeps eating and is shown with that note until you take it out; it does not breed there.</div></details>
+      <details><summary>The Sea Pen cannot be placed</summary><div>It only goes on GTA water (sea or lake) that is deep enough. Aim further out from the shore.</div></details>
+      <details><summary>My hawk will not hunt</summary><div>It must be grown, you need a falconry glove, and its bond must be high enough. It hunts once per cooldown.</div></details>
+      <details><summary>Register as mount is greyed out</summary><div>The horse must be an adult with enough bond, you must be allowed to manage the stable, and RKL Mounts must be running.</div></details>
+      <details><summary>Finds an item my server does not have</summary><div>It never does: an item your inventory does not have is simply never found.</div></details>
+    </div>
+  </div>
+</section>
+
+<section id="fm-changelog" data-grp="Server">
+  <div class="wrap">
+    <span class="kicker">Versions</span>
+    <h2>Changelog</h2>
+    <div class="log">
+      <div class="v"><h4>1.7</h4><ul><li>Current version.</li></ul></div>
+      <div class="v"><h4>1.6</h4><ul><li>Sea Pen: fish, stingrays, sharks, dolphins and orcas on GTA water. The old Fish Pond is no longer sold (placed ponds keep working).</li></ul></div>
+      <div class="v"><h4>1.5</h4><ul><li>The horses are the script's own models (Foal, Yearling, Adult), with or without RKL Mounts.</li></ul></div>
+      <div class="v"><h4>1.4</h4><ul><li>The on / off switch moved to Base Building's <code>Config.FarmSystem</code>.</li></ul></div>
+      <div class="v"><h4>1.3</h4><ul><li>Birds: Pigeon Loft, Hawk Mews with falconry, Aviary, Flight Aviary; finds.</li></ul></div>
+      <div class="v"><h4>1.2</h4><ul><li>One structure per animal; horses, dogs and cats to look after.</li></ul></div>
+      <div class="v"><h4>1.0 - 1.1</h4><ul><li>Plots, fields, real-time growth with the weather, pens, the Farm Supply; pieces fit uneven ground.</li></ul></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<footer><div class="wrap">RKL Base Building + RKL Farm System docs &middot; read from the scripts' config files &middot; <a href="https://discord.gg/sBFhxRBJvX">Discord</a> &middot; <a href="https://github.com/rklgaming/rklbasebuilding">GitHub</a></div></footer>
+</main>
+
+<div id="modal" class="hidden"></div>
+<div id="toast"></div>
+<script src="assets/data.js"></script>
+<script src="assets/guide.js"></script>
+</body>
+</html>
