@@ -172,6 +172,35 @@
   </div>
 </section>
 
+<section id="bb-themes" data-grp="Start">
+  <div class="wrap">
+    <span class="kicker">The look</span>
+    <h2>UI themes</h2>
+    <p class="lead">Six looks for every panel, the placing HUD and the messages. Each player picks one with <b>Theme</b> at the top right of the
+      build menu (or <code>/buildtheme fantasy</code>); it is saved on their own PC and only they see it.</p>
+    <figure class="card" style="margin:0"><img src="img/ui/themes.webp" alt="The build menu in the six themes: Survival, Fantasy, Ninja, Halloween, Mansion and Garden" loading="lazy" data-zoom style="border-radius:8px"></figure>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card">
+        <ul class="plain">
+          <li><b>Survival</b>: workshop steel and hazard tape (the look before 2.21)</li>
+          <li><b>Fantasy</b>: walnut and gold, carved capitals</li>
+          <li><b>Ninja</b>: ink, vermilion and shoji</li>
+          <li><b>Halloween</b>: pumpkin orange on night purple</li>
+          <li><b>Mansion</b>: ivory paper and gold, the light one</li>
+          <li><b>Garden</b>: leaves, moss and blossom</li>
+        </ul>
+        <pre><code>Config.UITheme = {
+    default          = 'fantasy',   -- what new players get
+    playersCanChange = true,        -- false: one look for everyone
+    list    = { 'survival', 'fantasy', 'ninja', 'halloween', 'mansion', 'garden' },
+    command = 'buildtheme',
+}</code></pre>
+      </div>
+      <figure class="card" style="margin:0"><img src="img/ui/theme_picker.webp" alt="The Theme picker in the build menu: a card per theme drawn in its own colours" loading="lazy" data-zoom style="border-radius:8px"><figcaption class="dim" style="margin-top:8px;font-size:13px">The picker: every card is drawn in its own theme. Your own theme: copy a block in <code>html/themes.css</code> and add its name to <code>list</code>.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
 <section id="bb-keys" data-grp="Start">
   <div class="wrap">
     <span class="kicker">Controls</span>
@@ -472,7 +501,9 @@ exports.rklbuildbase:DamageBuildingById(id, 40)</pre></div>
     <span class="kicker">Versions</span>
     <h2>Changelog</h2>
     <div class="log">
-      <div class="v"><h4>2.18</h4><ul><li>Current version.</li></ul></div>
+      <div class="v"><h4>2.21</h4><ul><li>Six UI themes each player can pick: Survival, Fantasy, Ninja, Halloween, Mansion, Garden.</li></ul></div>
+      <div class="v"><h4>2.20</h4><ul><li>Electricity connects itself; markers in the world for the Wires and Power panels, a Show box per row; Power status; the most important appliances stay on when solar / wind runs short.</li></ul></div>
+      <div class="v"><h4>2.18</h4><ul><li>Lighter on MySQL and the network.</li></ul></div>
       <div class="v"><h4>2.17</h4><ul><li>Roofs fixed, a whole Kawara hip roof for the Ninja set, the Garden Fish Pond with swimming koi and bass.</li></ul></div>
       <div class="v"><h4>2.16</h4><ul><li>Interior sets: Bedroom, Living Room, Dining + Cafe, Kitchen, Bathroom, Study, Shop + Alchemy, Smithy, Great Hall. Sit and lie down.</li></ul></div>
       <div class="v"><h4>2.15</h4><ul><li>Ninja set with sliding shoji doors and windows.</li></ul></div>
