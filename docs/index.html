@@ -413,6 +413,7 @@ exports.rklbuildbase:Collapse(entity, { material = 'stone' })               -- b
       <li><b>The ghost shows it before you place:</b> a line under the HUD ("Wires to Generator + Power Pole &middot; powers 3 appliances near it", "No junction box within 12 m") and lines in the world to those pieces: yellow = wire, blue = the box it links to, green = the appliances it will power.</li>
       <li><b>Power status</b> (E on any appliance, box or pole) says why something is dark and what to do, and draws the line to its junction box and power source.</li>
       <li><b>By hand:</b> the Wires and Power panels still connect and cut. While one is open the world shows markers: yellow = the piece you work on, green = already wired / linked, white numbers = the rows you can add, cyan / red = the row under your mouse. Tick <b>Show</b> on a row to find that piece: it stays marked for a minute after you close the panel, with a line from you to it. No minigame (<code>Config.Electric.minigame</code>).</li>
+      <li><b>Real cables, nothing across the yard:</b> wires and cables are drawn round and shaded, not as thin lines. The runs along the ground go under it: you see a cable come down the wall from the junction box into a small conduit and come up at the pole, lamp post or generator; only pole-to-pole lines hang overhead. Where the buried runs go shows as a dashed line while you build or have a Power panel open (<code>Config.Electric.look</code>: <code>style = 'line'</code> for the old thin lines, <code>buried = false</code> to keep them on the ground).</li>
     </ul>
     <h3>What stays on?</h3>
     <div class="tool">
@@ -427,7 +428,7 @@ exports.rklbuildbase:Collapse(entity, { material = 'stone' })               -- b
     </div>
     <div class="grid g2" style="margin-top:16px">
       <figure class="card" style="margin:0"><img src="img/r/survival_power_detail.webp" alt="Solar panel, wind turbine, generator and junction box" loading="lazy" data-zoom style="border-radius:8px"><figcaption class="dim" style="margin-top:8px;font-size:13px">Solar panel, wind turbine and the generator.</figcaption></figure>
-      <figure class="card" style="margin:0"><img src="img/r/survival_camp.webp" alt="A camp with a solar panel, a wind turbine, power poles, string lights and lamps" loading="lazy" data-zoom style="border-radius:8px"><figcaption class="dim" style="margin-top:8px;font-size:13px">Poles carry the wires overhead; cables to the appliances run at right angles along walls and the ground (<code>Config.Electric.route</code>).</figcaption></figure>
+      <figure class="card" style="margin:0"><img src="img/r/survival_camp.webp" alt="A camp with a solar panel, a wind turbine, power poles, string lights and lamps" loading="lazy" data-zoom style="border-radius:8px"><figcaption class="dim" style="margin-top:8px;font-size:13px">Poles carry the wires overhead; cables to the appliances run at right angles along walls and under the ground (<code>Config.Electric.route</code>, <code>look</code>).</figcaption></figure>
     </div>
   </div>
 </section>
@@ -579,6 +580,7 @@ exports.rklbuildbase:DamageBuildingById(id, 40)</pre></div>
     <span class="kicker">Versions</span>
     <h2>Changelog</h2>
     <div class="log">
+      <div class="v"><h4>2.25</h4><ul><li>Wires look like real cables (round, shaded) and the runs along the ground go under it, out of small conduits: no more lines across the whole yard. Dashed lines show where they run while you build.</li></ul></div>
       <div class="v"><h4>2.24</h4><ul><li>Build time with a progress bar: you hammer while the piece goes up, X cancels (nothing used), walking away pauses it, E goes on. The server keeps the time; <code>/buildspeed</code> for admins.</li></ul></div>
       <div class="v"><h4>2.23</h4><ul><li>Admins see every base on the map: the All bases panel (<code>/buildbases</code>) with Waypoint / Map / Go and blips with each claimed area. 2.23.1: exports so other scripts use the build animation and the same UI theme (the Farm System does). 2.23.2: a new piece is always built part by part (also when its collision is not found), a little slower and with a fainter outline.</li></ul></div>
       <div class="v"><h4>2.22</h4><ul><li>Pieces are put together where you can watch them (frame, then planks / stones / plates row by row); demolished pieces tip over into debris; hammer and sledgehammer in the hand; own sounds.</li></ul></div>
