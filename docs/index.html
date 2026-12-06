@@ -305,14 +305,23 @@
     <span class="kicker">Electricity</span>
     <h2>Power network</h2>
     <p class="lead">Lights, the electric stove, the Crystal and Tesla towers, the Rocket Tower and the electric fence need power. Power runs from a
-      source to a junction box; the box powers what is linked to it, and a cable is drawn to every appliance.</p>
+      source to a junction box; the box powers what is linked to it, and a cable is drawn to every appliance. Put the pieces near each other
+      and they connect by themselves.</p>
     <div class="flow">
       <div class="fbox"><b>Source</b><span>Generator (fuel), Solar Panel, Wind Turbine</span></div><div class="arr">&rarr;</div>
       <div class="fbox"><b>Power Pole</b><span>wires between poles hang overhead</span></div><div class="arr">&rarr;</div>
       <div class="fbox"><b>Junction Box</b><span>links appliances, shows the load</span></div><div class="arr">&rarr;</div>
       <div class="fbox"><b>Appliances</b><span>lights, stove, towers, fence</span></div>
     </div>
-    <h3>Will it trip?</h3>
+    <h3>It connects itself</h3>
+    <ul class="plain">
+      <li><b>Place a pole, junction box or power source</b> and it wires itself to the best piece within <b data-k="wireRange">30</b> m: the side with a power source first, then the nearest. Junction boxes can wire to each other, so a long base chains boxes.</li>
+      <li><b>Place a light, stove or tower</b> and it links to a junction box within <b data-k="boxRadius">12</b> m (one with power first). A new junction box picks up the unlinked appliances around it, up to <b data-k="perBox">10</b> per box.</li>
+      <li><b>The ghost shows it before you place:</b> a line under the HUD ("Wires to Generator + Power Pole &middot; powers 3 appliances near it", "No junction box within 12 m") and lines in the world to those pieces: yellow = wire, blue = the box it links to, green = the appliances it will power.</li>
+      <li><b>Power status</b> (E on any appliance, box or pole) says why something is dark and what to do, and draws the line to its junction box and power source.</li>
+      <li><b>By hand:</b> the Wires and Power panels still connect and cut. While one is open the world shows markers: yellow = the piece you work on, green = already wired / linked, white numbers = the rows you can add, cyan / red = the row under your mouse. No minigame (<code>Config.Electric.minigame</code>).</li>
+    </ul>
+    <h3>What stays on?</h3>
     <div class="tool">
       <div class="card">
         <label class="f"><span>Solar Panels with charge: <b id="pwSolV"></b></span><input type="range" id="pwSol" min="0" max="6" value="1"></label>
@@ -451,7 +460,7 @@ exports.rklbuildbase:DamageBuildingById(id, 40)</pre></div>
       <details><summary>"No framework found" in the console</summary><div>Start <b>es_extended</b>, <b>qb-core</b> or <b>qbx_core</b> before rklbuildbase, or set <code>Config.Framework</code> to <code>'esx'</code>, <code>'qb'</code> or <code>'qbox'</code>.</div></details>
       <details><summary>The build menu is empty</summary><div>The player has no unlocked pieces in their inventory. Pieces are crafted at workbenches; the menu shows what you carry and what you can craft. Locked pieces show only in the Technology tab.</div></details>
       <details><summary>"Too steep here"</summary><div>The ground under the piece is more uneven than it can lean. Most pieces lean up to their tilt and fit slopes of about 10-12 degrees; flatten the spot or move a little.</div></details>
-      <details><summary>Lights do not turn on</summary><div>Lights need a cable from a junction box on a live network. Check the box's Power panel: a network with too many appliances on solar / wind trips until you switch some off or run a generator.</div></details>
+      <details><summary>Lights do not turn on</summary><div>E on the light &rarr; <b>Power status</b>: it says what is missing (no junction box near it, the box is not wired, the source is off, out of fuel or its battery is empty) and draws the line to its box and source. On solar / wind with more appliances than the sources carry, lights are the first to wait.</div></details>
       <details><summary>Can players build anywhere?</summary><div>No: with <code>Config.Base.required = true</code> they can only build inside a base they own or are a member of. One core per player (admins exempt).</div></details>
       <details><summary>Old bases after an update</summary><div>Upgrading from 1.x resets every piece's decay clock once, so old bases do not vanish on the first start.</div></details>
     </div>

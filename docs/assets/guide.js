@@ -637,7 +637,7 @@ function itemModal(id) {
 
 /* ------------------------------------------------------------------ power */
 (() => {
-  const E = BB.electric, SOL = 3, WIND = 5, PER_BOX = 6;
+  const E = BB.electric, SOL = 3, WIND = 5, PER_BOX = E.maxPerJunction || 10, AUTO = E.auto || {}, SHED = (E.overload || 'shed') !== 'trip';
   const run = () => {
     const s = Number($('#pwSol').value), w = Number($('#pwWind').value), g = $('#pwGen').checked, a = Number($('#pwApp').value);
     $('#pwSolV').textContent = s; $('#pwWindV').textContent = w; $('#pwAppV').textContent = a;
@@ -646,6 +646,7 @@ function itemModal(id) {
     if (!a) { cls = 'yes'; big = 'Nothing on'; txt = 'Switch some appliances on.'; }
     else if (g) { cls = 'yes'; big = 'Runs'; txt = `A running generator carries any load. With ${a} appliance${a > 1 ? 's' : ''} on, a full tank lasts about ${dur(60 * 100 / (100 / E.genRunHours + 2 * a))}.`; }
     else if (!cap) { cls = 'no'; big = 'No power'; txt = 'There is no source on this network.'; }
+    else if (a > cap && SHED) { cls = 'mid'; big = `${cap} of ${a} on`; txt = `These sources carry ${cap}. The most important stay on (turrets and defenses, then benches, then cooking, then lights); ${a - cap} wait${a - cap > 1 ? '' : 's'} until you add a source or run a generator.`; }
     else if (a > cap) { cls = 'no'; big = 'Trips'; txt = `${a} appliances on fuel-free sources that carry ${cap}. Switch ${a - cap} off, add sources, or run a generator.`; }
     else { cls = 'yes'; big = 'Runs'; txt = `${a} of the ${cap} appliances these sources carry.`; }
     $('#pwRes').className = 'result ' + cls;
@@ -654,9 +655,11 @@ function itemModal(id) {
       `Solar Panel: ${SOL} appliances each; it charges its battery from empty to full in ${BB.solar.chargeMinutes} min of noon sun (from ${BB.solar.sunrise}:00 to ${BB.solar.sunset}:00, weaker in clouds, none in rain). A full battery runs one appliance ${BB.solar.appMinutes} min.`,
       `Wind Turbine: ${WIND} appliances each, no fuel.`,
       `Generator: any load on <b>${esc(lab(E.fuelItem))}</b>; a full tank lasts ${E.genRunHours} h with nothing on, each appliance burns 2% more per hour.`,
-      `Junction boxes needed: <b>${Math.ceil(a / PER_BOX) || 0}</b> (up to ${PER_BOX} appliances each, within ${E.deviceLinkRange} m).`,
+      `Junction boxes needed: <b>${Math.ceil(a / PER_BOX) || 0}</b> (up to ${PER_BOX} appliances each; appliances within ${AUTO.boxRadius || 12} m link by themselves).`,
     ].map((x) => `<li>${x}</li>`).join('');
   };
+  const K = { wireRange: Math.min(AUTO.wireRange || 30, E.maxWireDist || 30), boxRadius: AUTO.boxRadius || 12, perBox: PER_BOX };
+  document.querySelectorAll('#bb-power [data-k]').forEach((el) => { if (K[el.dataset.k] != null) el.textContent = K[el.dataset.k]; });
   ['#pwSol', '#pwWind', '#pwApp'].forEach((s) => $(s).addEventListener('input', run));
   $('#pwGen').addEventListener('change', run);
   run();
