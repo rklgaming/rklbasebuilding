@@ -278,8 +278,8 @@
     <span class="kicker">Watch it go up</span>
     <h2>Build and collapse animation</h2>
     <p class="lead">A new piece is not dropped in all at once: every player near watches it being put together, part by part, following
-      the piece's own shape (door and window holes stay open, roofs follow their slope). Only the look: the piece is placed and solid
-      from the first moment.</p>
+      the piece's own shape (door and window holes stay open, roofs follow their slope). The builder hammers at it while a progress
+      bar fills; the piece is placed, and its item used, when the time is done.</p>
     <div class="steps g4">
       <div class="step"><h4>Blueprint</h4><p class="dim">The outline shows, see-through.</p></div>
       <div class="step"><h4>Frame</h4><p class="dim">Studs, joists or rafters; big towers and castle walls get a scaffold.</p></div>
@@ -309,6 +309,25 @@
 Config.CollapseAnim = { enabled = true, debris = 12, debrisSeconds = 4.0 }
 Config.ActionProps  = { hammer = {...}, sledge = {...} }   -- tune the grip</code></pre>
       </div>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card">
+        <h4>Build time and the progress bar</h4>
+        <ul class="plain">
+          <li>Place a piece and you hammer at it; it goes up as far as the work has got. Everyone near watches the same.</li>
+          <li><b>X</b> cancels: the parts come down and nothing is used.</li>
+          <li><b>Walk away</b> and it pauses: what is built stays, a marker shows where. Stand next to it and press <b>E</b> to go on.</li>
+          <li>The server keeps the time, so nobody skips it. A paused build waits 5 minutes, then it goes.</li>
+          <li>Admins set how fast everyone builds in game: <code>/buildspeed 2</code> (faster), <code>/buildspeed 0.5</code> (slower).</li>
+        </ul>
+        <pre><code>Config.BuildProgress = {
+    enabled    = true,
+    seconds    = { foundation = 7, wall = 6, floor = 6, roof = 6, door = 4, ... },
+    tierFactor = { wood = 1.0, stone = 1.35, steel = 1.6 },
+    keepPaused = 300,      -- seconds a paused build waits
+}</code></pre>
+      </div>
+      <figure class="card" style="margin:0"><img src="img/ui/build_progress.webp" alt="The build progress bar in the six UI themes: building, paused and built" loading="lazy" data-zoom style="border-radius:8px"><figcaption class="dim" style="margin-top:8px;font-size:13px">The progress bar in every theme: building (X cancel), paused (E continue) and built.</figcaption></figure>
     </div>
     <figure class="card" style="margin:16px 0 0"><img src="img/ui/build_parts.webp" alt="The parts the animation uses: steel I-beams and a riveted plate, wooden beams and planks, a stone block and slab, the hammer and the sledgehammer" loading="lazy" data-zoom style="border-radius:8px"><figcaption class="dim" style="margin-top:8px;font-size:13px">The parts: steel I-beams and plates, wooden beams and planks, stone blocks and slabs, the hammer and the sledgehammer. They use the kit's own textures.</figcaption></figure>
     <p class="dim" style="margin-top:12px">Other scripts can use it on their own objects (the Farm System does):</p>
@@ -560,6 +579,7 @@ exports.rklbuildbase:DamageBuildingById(id, 40)</pre></div>
     <span class="kicker">Versions</span>
     <h2>Changelog</h2>
     <div class="log">
+      <div class="v"><h4>2.24</h4><ul><li>Build time with a progress bar: you hammer while the piece goes up, X cancels (nothing used), walking away pauses it, E goes on. The server keeps the time; <code>/buildspeed</code> for admins.</li></ul></div>
       <div class="v"><h4>2.23</h4><ul><li>Admins see every base on the map: the All bases panel (<code>/buildbases</code>) with Waypoint / Map / Go and blips with each claimed area. 2.23.1: exports so other scripts use the build animation and the same UI theme (the Farm System does). 2.23.2: a new piece is always built part by part (also when its collision is not found), a little slower and with a fainter outline.</li></ul></div>
       <div class="v"><h4>2.22</h4><ul><li>Pieces are put together where you can watch them (frame, then planks / stones / plates row by row); demolished pieces tip over into debris; hammer and sledgehammer in the hand; own sounds.</li></ul></div>
       <div class="v"><h4>2.21</h4><ul><li>Six UI themes each player can pick: Survival, Fantasy, Ninja, Halloween, Mansion, Garden.</li></ul></div>
