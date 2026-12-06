@@ -177,7 +177,8 @@
     <span class="kicker">The look</span>
     <h2>UI themes</h2>
     <p class="lead">Six looks for every panel, the placing HUD and the messages. Each player picks one with <b>Theme</b> at the top right of the
-      build menu (or <code>/buildtheme fantasy</code>); it is saved on their own PC and only they see it.</p>
+      build menu (or <code>/buildtheme fantasy</code>); it is saved on their own PC and only they see it. The <a href="#fm-look">Farm System</a>
+      (1.8) uses the same pick: change it in either one.</p>
     <figure class="card" style="margin:0"><img src="img/ui/themes.webp" alt="The build menu in the six themes: Survival, Fantasy, Ninja, Halloween, Mansion and Garden" loading="lazy" data-zoom style="border-radius:8px"></figure>
     <div class="grid g2" style="margin-top:16px">
       <div class="card">
@@ -269,6 +270,50 @@
     <div class="groups" id="pcCats"></div>
     <div class="items" id="pcGrid"></div>
     <div class="more"><button class="btn" id="pcMore">Show more</button></div>
+  </div>
+</section>
+
+<section id="bb-anim" data-grp="Build">
+  <div class="wrap">
+    <span class="kicker">Watch it go up</span>
+    <h2>Build and collapse animation</h2>
+    <p class="lead">A new piece is not dropped in all at once: every player near watches it being put together, part by part, following
+      the piece's own shape (door and window holes stay open, roofs follow their slope). Only the look: the piece is placed and solid
+      from the first moment.</p>
+    <div class="steps g4">
+      <div class="step"><h4>Blueprint</h4><p class="dim">The outline shows, see-through.</p></div>
+      <div class="step"><h4>Frame</h4><p class="dim">Studs, joists or rafters; big towers and castle walls get a scaffold.</p></div>
+      <div class="step"><h4>Row by row</h4><p class="dim">Planks, stones or steel plates land course by course, each with a knock.</p></div>
+      <div class="step"><h4>Done</h4><p class="dim">The finished piece fills in and the parts go.</p></div>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card" style="min-width:0">
+        <ul class="plain">
+          <li><b>Made of what it is:</b> wood pieces go up in beams and planks, stone in blocks and slabs, metal in I-beams and riveted plates.</li>
+          <li><b>Plants grow</b> out of the ground; small items pop in.</li>
+          <li><b>Demolished or destroyed:</b> the piece tips over and breaks into debris that bounces, lies a few seconds and fades.</li>
+          <li><b>Hammer and sledgehammer</b> in the hand while placing, repairing, upgrading (hammer) or demolishing (sledgehammer). Everyone near sees them.</li>
+          <li><b>Own sounds</b>: knocks per material, a finish sound and a crash, louder the closer you are.</li>
+          <li>Light on the network: nothing extra is sent, every player's game plays it for itself. A base wipe does not throw hundreds of debris storms.</li>
+        </ul>
+      </div>
+      <div class="card" style="min-width:0">
+        <pre style="overflow-x:auto"><code>Config.BuildAnim = {
+    enabled   = true,
+    range     = 70.0,     -- players this close see it
+    speed     = 1.0,      -- 2.0 = twice as fast
+    seconds   = { small = 1.2, grow = 2.6, wall = 3.6, top = 3.4, big = 5.5 },
+    maxAtOnce = 4,        -- more at once just pop in
+    sound     = 0.55,
+}
+Config.CollapseAnim = { enabled = true, debris = 12, debrisSeconds = 4.0 }
+Config.ActionProps  = { hammer = {...}, sledge = {...} }   -- tune the grip</code></pre>
+      </div>
+    </div>
+    <figure class="card" style="margin:16px 0 0"><img src="img/ui/build_parts.webp" alt="The parts the animation uses: steel I-beams and a riveted plate, wooden beams and planks, a stone block and slab, the hammer and the sledgehammer" loading="lazy" data-zoom style="border-radius:8px"><figcaption class="dim" style="margin-top:8px;font-size:13px">The parts: steel I-beams and plates, wooden beams and planks, stone blocks and slabs, the hammer and the sledgehammer. They use the kit's own textures.</figcaption></figure>
+    <p class="dim" style="margin-top:12px">Other scripts can use it on their own objects (the Farm System does):</p>
+    <div class="code" data-lang="lua"><pre>exports.rklbuildbase:BuildAnim(entity, { material = 'wood', kind = 'big' })   -- before it is seen
+exports.rklbuildbase:Collapse(entity, { material = 'stone' })               -- before you delete it</pre></div>
   </div>
 </section>
 
@@ -475,8 +520,22 @@ exports.rklbuildbase:DamageBuildingById(id, 40)</pre></div>
       <tr><td><code>buildxp &lt;serverId&gt; &lt;amount&gt;</code></td><td>Give Builder XP</td></tr>
       <tr><td><code>/bbsky RAIN 23</code> &middot; <code>/bbsky auto</code></td><td>Test a weather and hour for the solar panels; <code>auto</code> goes back to the real ones</td></tr>
       <tr><td>Admin build mode</td><td>Build anywhere, no materials for reinforce / repair / upgrade, every technology open</td></tr>
+      <tr><td><code>/buildbases</code> &middot; <b>All bases</b> button</td><td>Every base on the server: owner, level, pieces, members, area and distance</td></tr>
     </table></div>
     <p class="dim" style="margin-top:10px">Admins are the framework's admin groups (<span data-v="admins"></span>) or the ACE above.</p>
+    <div class="grid g2" style="margin-top:16px">
+      <figure class="card" style="margin:0"><img src="img/ui/admin_bases.webp" alt="The All bases panel: owner, level, pieces, members, area, distance, with Waypoint, Map and Go per base" loading="lazy" data-zoom style="border-radius:8px"></figure>
+      <div class="card">
+        <h4>Where every base is</h4>
+        <ul class="plain">
+          <li>Search by owner or area; sort by nearest, most pieces, name or online first.</li>
+          <li><b>Show all on the map</b>: a blip per base on the pause map and minimap with its claimed area (green = owner online, yellow = offline). They stay until you untick it.</li>
+          <li><b>Waypoint</b> sets the GPS, <b>Map</b> opens the pause map on it, <b>Go</b> takes you beside its core.</li>
+          <li>Offline owners show by their character name from the database.</li>
+        </ul>
+        <p class="dim">Set in <code>Config.AdminBases</code> (command, teleport on / off, blip sprite and colours).</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -501,6 +560,8 @@ exports.rklbuildbase:DamageBuildingById(id, 40)</pre></div>
     <span class="kicker">Versions</span>
     <h2>Changelog</h2>
     <div class="log">
+      <div class="v"><h4>2.23</h4><ul><li>Admins see every base on the map: the All bases panel (<code>/buildbases</code>) with Waypoint / Map / Go and blips with each claimed area. 2.23.1: exports so other scripts use the build animation and the same UI theme (the Farm System does).</li></ul></div>
+      <div class="v"><h4>2.22</h4><ul><li>Pieces are put together where you can watch them (frame, then planks / stones / plates row by row); demolished pieces tip over into debris; hammer and sledgehammer in the hand; own sounds.</li></ul></div>
       <div class="v"><h4>2.21</h4><ul><li>Six UI themes each player can pick: Survival, Fantasy, Ninja, Halloween, Mansion, Garden.</li></ul></div>
       <div class="v"><h4>2.20</h4><ul><li>Electricity connects itself; markers in the world for the Wires and Power panels, a Show box per row; Power status; the most important appliances stay on when solar / wind runs short.</li></ul></div>
       <div class="v"><h4>2.18</h4><ul><li>Lighter on MySQL and the network.</li></ul></div>
@@ -580,6 +641,41 @@ exports.rklbuildbase:DamageBuildingById(id, 40)</pre></div>
       <div class="card tourbox" id="fmTourBox"></div>
     </div>
     <div class="thumbs" id="fmThumbs"></div>
+  </div>
+</section>
+
+<section id="fm-look" data-grp="Start">
+  <div class="wrap">
+    <span class="kicker">The look</span>
+    <h2>Themes and the build animation</h2>
+    <p class="lead">The farm panels come in the same six themes as Base Building. Each player picks one with <b>Theme</b> at the top of any
+      farm panel (or <code>/farmtheme garden</code>); it is saved on their own PC. With Base Building running it is one pick for both scripts.</p>
+    <figure class="card" style="margin:0"><img src="img/ui/farm_themes.webp" alt="The garden plot panel in the six themes, the Theme picker, and the dog kennel in Fantasy and Mansion" loading="lazy" data-zoom style="border-radius:8px"></figure>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card" style="min-width:0">
+        <h4>Built where you can see it</h4>
+        <ul class="plain">
+          <li>A structure you place is put together in front of everyone near: plots and fields get joists and boards, pens, stables and coops a scaffold and boards ringing them.</li>
+          <li>One you pack up falls apart into debris.</li>
+          <li>You hammer while it goes up.</li>
+          <li>This is Base Building's animation (its parts, sounds and settings). Without Base Building the structure fades in and sinks away.</li>
+        </ul>
+      </div>
+      <div class="card" style="min-width:0">
+        <pre style="overflow-x:auto"><code>Config.UITheme = {
+    default         = 'fantasy',
+    playersCanChange = true,
+    followBuildBase = true,     -- one pick with Base Building
+    command         = 'farmtheme',
+}
+Config.BuildAnim = {
+    enabled  = true,
+    collapse = true,
+    kinds    = { plot = 'top', pen = 'big', sea = 'top' },
+    material = { plot = 'wood', pen = 'wood', pond = 'stone' },
+}</code></pre>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -771,7 +867,8 @@ exports.rklbuildbase:DamageBuildingById(id, 40)</pre></div>
     <span class="kicker">Versions</span>
     <h2>Changelog</h2>
     <div class="log">
-      <div class="v"><h4>1.7</h4><ul><li>Current version.</li></ul></div>
+      <div class="v"><h4>1.8</h4><ul><li>The six UI themes (one pick with Base Building), structures are put together where you can watch them and fall apart when packed up, hammering while you place.</li></ul></div>
+      <div class="v"><h4>1.7</h4><ul><li>Lighter on MySQL: only pieces that changed are written, together in one batch.</li></ul></div>
       <div class="v"><h4>1.6</h4><ul><li>Sea Pen: fish, stingrays, sharks, dolphins and orcas on GTA water. The old Fish Pond is no longer sold (placed ponds keep working).</li></ul></div>
       <div class="v"><h4>1.5</h4><ul><li>The horses are the script's own models (Foal, Yearling, Adult), with or without RKL Mounts.</li></ul></div>
       <div class="v"><h4>1.4</h4><ul><li>The on / off switch moved to Base Building's <code>Config.FarmSystem</code>.</li></ul></div>
