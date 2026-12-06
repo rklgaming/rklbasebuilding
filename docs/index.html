@@ -302,7 +302,7 @@
     enabled   = true,
     range     = 70.0,     -- players this close see it
     speed     = 1.0,      -- 2.0 = twice as fast
-    seconds   = { small = 1.2, grow = 2.6, wall = 3.6, top = 3.4, big = 5.5 },
+    seconds   = { small = 1.2, grow = 2.6, wall = 5.0, top = 5.0, big = 7.0 },
     maxAtOnce = 4,        -- more at once just pop in
     sound     = 0.55,
 }
@@ -560,7 +560,7 @@ exports.rklbuildbase:DamageBuildingById(id, 40)</pre></div>
     <span class="kicker">Versions</span>
     <h2>Changelog</h2>
     <div class="log">
-      <div class="v"><h4>2.23</h4><ul><li>Admins see every base on the map: the All bases panel (<code>/buildbases</code>) with Waypoint / Map / Go and blips with each claimed area. 2.23.1: exports so other scripts use the build animation and the same UI theme (the Farm System does).</li></ul></div>
+      <div class="v"><h4>2.23</h4><ul><li>Admins see every base on the map: the All bases panel (<code>/buildbases</code>) with Waypoint / Map / Go and blips with each claimed area. 2.23.1: exports so other scripts use the build animation and the same UI theme (the Farm System does). 2.23.2: a new piece is always built part by part (also when its collision is not found), a little slower and with a fainter outline.</li></ul></div>
       <div class="v"><h4>2.22</h4><ul><li>Pieces are put together where you can watch them (frame, then planks / stones / plates row by row); demolished pieces tip over into debris; hammer and sledgehammer in the hand; own sounds.</li></ul></div>
       <div class="v"><h4>2.21</h4><ul><li>Six UI themes each player can pick: Survival, Fantasy, Ninja, Halloween, Mansion, Garden.</li></ul></div>
       <div class="v"><h4>2.20</h4><ul><li>Electricity connects itself; markers in the world for the Wires and Power panels, a Show box per row; Power status; the most important appliances stay on when solar / wind runs short.</li></ul></div>
